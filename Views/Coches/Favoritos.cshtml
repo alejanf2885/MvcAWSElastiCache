@@ -1,0 +1,58 @@
+﻿@model IEnumerable<MvcAWSElastiCache.Models.Coche>
+@{
+    ViewData["Title"] = "Favoritos";
+}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 fw-bold mb-1">Mis favoritos</h1>
+            <p class="text-muted mb-0">@(Model?.Count() ?? 0) coche(s) guardados</p>
+        </div>
+        <a asp-action="Index" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i> Volver al catálogo
+        </a>
+    </div>
+    @if (Model == null || !Model.Any())
+    {
+        <div class="text-center text-muted py-5 border rounded-3 bg-light">
+            <i class="bi bi-heart display-4 d-block mb-2"></i>
+            Todavía no has añadido favoritos.
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var item in Model)
+            {
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden">
+                        <div class="position-relative bg-light" style="height: 180px;">
+                            <img src="@item.Imagen"
+                                 alt="@item.Marca @item.Modelo"
+                                 class="w-100 h-100"
+                                 style="object-fit: cover;"
+                                 onerror="this.src='https://placehold.co/400x180?text=Sin+imagen';" />
+                            <span class="badge bg-dark bg-opacity-75 position-absolute top-0 end-0 m-2">
+                                #@item.IdCoche
+                            </span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title mb-1">@item.Marca</h5>
+                            <p class="card-text text-muted">@item.Modelo</p>
+                        </div>
+                        <div class="card-footer bg-white border-0 d-flex gap-2 pb-3">
+                            <a asp-action="Details" asp-route-id="@item.IdCoche"
+                               class="btn btn-sm btn-outline-secondary flex-fill">
+                                <i class="bi bi-eye"></i> Detalles
+                            </a>
+                            <a asp-action="DeteleFavortios" asp-route-idCoche="@item.IdCoche"
+                               class="btn btn-sm btn-outline-danger flex-fill">
+                                <i class="bi bi-heart-fill"></i> Quitar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
